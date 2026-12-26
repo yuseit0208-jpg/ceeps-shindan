@@ -124,9 +124,9 @@ svg{display:block;width:100%;height:auto}
 const FORM='https://dobo-pro.studio.site/constructionabroad#entry'; // 説明会の申し込みフォーム（ボタンから直接開く）
 const OFFICIAL='https://dobopro.jp/'; // 公式サイト（いちばん下のリンク）
 const SITE='https://yuseit0208-jpg.github.io/ceeps-shindan/'; // この診断のURL(コピー文に入ります)
-const CROWD=''; // クラファンのURL。入れると、学生じゃない人のボタンがクラファンになる
+const CROWD='https://readyfor.jp/projects/ceeps-monthly'; // クラファンのURL。入れると、学生じゃない人のボタンがクラファンになる
 const FAMILY='https://dobopro.jp/family.html'; // ご家族の方へ
-const VIDEO=[['前編「海に囲まれた水のない島で、水をつくる」','https://www.youtube.com/watch?v=Wy73UZnYnVU'],['後編「生まれた場所で、人生が決まる」','https://www.youtube.com/watch?v=wmwmZG06uxo']];
+const VIDEO=[['前編「海に囲まれながら、飲み水に困る島」','https://www.youtube.com/watch?v=Wy73UZnYnVU'],['後編「生まれた場所で、人生が決まる」','https://www.youtube.com/watch?v=wmwmZG06uxo']];
 /* t:タイプ名 d:タイプの説明 n:役割 r:役割の説明 m:成分の名前。同点のときは上にあるほうを優先 */
 const ROLE={
  lead:{t:'正論パンチひつじ',d:'ぐだぐだを一言で終わらせるタイプ。言うことはまっすぐ、でもみんなが動きやすくなるのはあなたのおかげ。',n:'リーダー',r:'みんなの意見をまとめて、指示を出す役。「じゃあこうしよう」が言えるあなたにぴったりです。',m:'まとめる力'},
@@ -234,9 +234,10 @@ const show=(focus=true)=>{
  const mine=a.map((k,i)=>Q[i][1][k]).filter(o=>(o[2]||{})[c.land]).map(o=>`「${o[0]}」`);
  $('why').textContent=mine.join('と')+'を選んだあなたに。';
  $('elig').hidden=!no;$('later').hidden=no;
- $('elig').textContent='参加できるのは学生だけですが、応援はだれでもできます。'+(CROWD?'集まったお金は、現地でつくるものの材料費などに使います。':'クラウドファンディングのページは準備中です。')+'まわりに学生がいたら、この診断を送ってあげてください。';
- const T=no?(CROWD?['クラウドファンディングで応援する',CROWD]:['ご家族の方向けページを見る',FAMILY]):['説明会に申し込む',FORM];
+ $('elig').textContent='参加できるのは学生だけですが、応援はだれでもできます。'+(CROWD?'毎月500円からの寄付で、現地での活動に使われます。':'クラウドファンディングのページは準備中です。')+'まわりに学生がいたら、この診断を送ってあげてください。';
+ const T=no?(CROWD?['マンスリーサポーターになる',CROWD]:['ご家族の方向けページを見る',FAMILY]):['説明会に申し込む',FORM];
  document.querySelectorAll('[data-go]').forEach(e=>{e.textContent=T[0];e.href=T[1]});
+ if(no){$('go2').textContent='ご家族の方向けページを見る';$('go2').href=FAMILY}
  $('ap').textContent=no?'学生のまわりの方へ':'応募はこちらから！';
  $('vh').textContent=ph?'おすすめのフィリピン、実際はこんな感じ':'実際の活動、動画で見られます';
  $('vp').textContent='フィリピンに行った学生たちを追ったドキュメンタリーです。';
