@@ -2,10 +2,10 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ひつじ性格診断</title>
-<meta name="claude:search" content="18問をタップで答える、ひつじの性格診断クイズ。結果で6タイプのひつじ、おすすめの国、向いている役割が出て、最後に学生プロジェクトCeePsの説明会ページへ進める。黄色い背景に白いひつじのイラスト。心理テスト、タイプ診断、personality quiz。">
-<meta name="description" content="直感でポチポチ、18問。約2分でわかる性格診断。学生プロジェクトCeePsがつくりました。">
+<meta name="claude:search" content="20問をタップで答える、ひつじの性格診断クイズ。結果で7タイプのひつじ、おすすめの国、向いている役割が出て、最後に学生プロジェクトCeePsの説明会ページへ進める。黄色い背景に白いひつじのイラスト。心理テスト、タイプ診断、personality quiz。">
+<meta name="description" content="直感でポチポチ、20問。約2分でわかる性格診断。学生プロジェクトCeePsがつくりました。">
 <meta property="og:title" content="あなたはどのひつじ？ ひつじ性格診断">
-<meta property="og:description" content="直感でポチポチ、18問。約2分でわかる性格診断。学生プロジェクトCeePs">
+<meta property="og:description" content="直感でポチポチ、20問。約2分でわかる性格診断。学生プロジェクトCeePs">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yuseit0208-jpg.github.io/ceeps-shindan/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
@@ -36,7 +36,7 @@ svg{display:block;width:100%;height:auto}
 </style>
 <section id="start"><div class="in">
 <h1>あなたは<br>どのひつじ？</h1>
-<p>直感でポチポチ、18問。約2分でわかる性格診断。</p>
+<p>直感でポチポチ、20問。約2分でわかる性格診断。</p>
 <button class="go" id="begin">診断スタート</button>
 <small>学生プロジェクト CeePs（シープス）がつくった診断です。結果といっしょに活動も紹介します。回答は保存も送信もされません。</small>
 </div><div id="flock"></div></section>
@@ -87,12 +87,19 @@ svg{display:block;width:100%;height:auto}
 <section id="hero"><div class="in"><p>あなたは</p><h1 id="ty" tabindex="-1"></h1><p id="td"></p></div><div id="scene"></div></section>
 <section id="mix" class="band"><div class="in"><h2>あなたの成分</h2><div id="bars"></div></div></section>
 <section id="join" class="band"><div class="in">
-<h2>そんなあなたは<br>CeePsに応募！</h2>
+<h2 id="jh"></h2>
 <p>CeePsは、土木・建築を学ぶ学生を中心に、全国の仲間が海外で井戸や道、建物をつくるプロジェクト。現場だけでなく、企画もSNSも資金集めも学生がやっています。</p>
-<div class="two"><div><span>おすすめの国</span><h3 id="cn"></h3><p id="cd"></p></div><div><span>向いてる役割</span><h3 id="rn"></h3><p id="rd"></p></div></div>
-<p class="note" id="elig" hidden></p>
+<div class="two"><div><span>おすすめの国</span><h3 id="cn"></h3><p id="cd"></p><p id="why" class="why"></p></div><div><span>向いてる役割</span><h3 id="rn"></h3><p id="rd"></p></div></div>
+<p id="later">国は、いま決めなくて大丈夫。何をするか聞いてから選べます。</p><p class="note" id="elig" hidden></p>
 <a class="go" data-go target="_blank" rel="noopener"></a>
 </div></section>
+<style>
+#vid{background:var(--wool)}#vid h2{font-size:26px;margin-bottom:8px}#vid p{margin-bottom:18px}
+#vid a{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;min-height:68px;padding:10px 16px;margin-top:12px;border:3px solid var(--ink);border-radius:20px;color:inherit;text-decoration:none;font-weight:700;line-height:1.45}
+#but dd a{display:flex;width:fit-content;align-items:center;min-height:44px;color:inherit;font-weight:900;text-underline-offset:4px}#but dd b{display:block;margin-top:4px;font-weight:700}
+.why{font-weight:900;margin-top:8px!important}
+</style>
+<section id="vid" class="band"><div class="in"><h2 id="vh"></h2><p id="vp"></p><div id="vl"></div></div></section>
 <section id="but" class="band"><div class="in"><h2>「でも…」への答え</h2><dl id="ans"></dl></div></section>
 <section id="what" class="band"><div class="in"><h2>申し込む前に知っておいてほしいこと</h2>
 <p>準備は約半年で、オンラインの会議が週2回ほど。現地にいるのは1週間です。定員は1か国20名で、説明会のあとに書類とオンライン面接2回の選考があります。落ちても何度でも再挑戦できます。</p>
@@ -107,7 +114,7 @@ svg{display:block;width:100%;height:auto}
 </style>
 <section id="end" class="band"><div class="in">
 <h2>CeePsについてもっと知りたい！</h2><a class="go hp" id="off" target="_blank" rel="noopener">CeePsのホームページを見る</a>
-<h2 id="ap">応募はこちらから！</h2><a class="go" id="go2" data-go target="_blank" rel="noopener"></a>
+<h2 id="ap"></h2><a class="go" id="go2" data-go target="_blank" rel="noopener"></a>
 <div class="act"><button class="sub" id="copy">結果をコピーして友だちに送る</button><button class="sub" id="again">もう一回やる</button></div>
 </div></section></main>
 
@@ -117,66 +124,76 @@ svg{display:block;width:100%;height:auto}
 const FORM='https://dobo-pro.studio.site/constructionabroad#entry'; // 説明会の申し込みフォーム（ボタンから直接開く）
 const OFFICIAL='https://dobopro.jp/'; // 公式サイト（いちばん下のリンク）
 const SITE='https://yuseit0208-jpg.github.io/ceeps-shindan/'; // この診断のURL(コピー文に入ります)
+const CROWD=''; // クラファンのURL。入れると、学生じゃない人のボタンがクラファンになる
+const FAMILY='https://dobopro.jp/family.html'; // ご家族の方へ
+const VIDEO=[['前編「海に囲まれた水のない島で、水をつくる」','https://www.youtube.com/watch?v=Wy73UZnYnVU'],['後編「生まれた場所で、人生が決まる」','https://www.youtube.com/watch?v=wmwmZG06uxo']];
+/* t:タイプ名 d:タイプの説明 n:役割 r:役割の説明 m:成分の名前。同点のときは上にあるほうを優先 */
 const ROLE={
- plan:{t:'ひらめきひつじ',d:'「これやったら面白くない？」が口ぐせ。あなたの一言から、だいたい何かが始まります。',n:'企画',r:'現地の声を聞いて「何をつくるか」を考える役。あなたの思いつきが、そのまま形になります。',m:'ひらめき'},
- sns:{t:'バズらせひつじ',d:'おもしろいものを見つける速さは群れでいちばん。気づけばみんな、あなたの話を聞いています。',n:'SNS・広報',r:'準備から現地の毎日までを発信する役。いつものスマホ時間が、そのまま武器になります。',m:'発信力'},
- mkt:{t:'人たらしひつじ',d:'初対面でも3分で友だち。あなたに頼まれると、なぜかみんな断れません。',n:'マーケティング・資金集め',r:'クラウドファンディングなどで応援してくれる人を増やす役。人を巻き込む力が効きます。',m:'巻き込み力'},
- dsn:{t:'こだわりひつじ',d:'頭の中に自分だけの世界があるタイプ。細かいところに気づけるのは、才能です。',n:'設計・デザイン',r:'つくるものの形や資料の見た目を決める役。あなたの「なんか違う」が品質を上げます。',m:'センス'},
- acc:{t:'しっかりひつじ',d:'群れが迷子にならないのは、あなたのおかげ。静かに全体を見ている頼れる存在です。',n:'会計・段取り',r:'お金や買い出し、スケジュールをまとめる役。あなたがいるだけで計画が前に進みます。',m:'段取り力'},
- site:{t:'まず動くひつじ',d:'考えるより先に体が動くタイプ。あなたが走り出すと、群れもついてきます。',n:'現場リーダー',r:'現地で先頭に立って手を動かす役。経験より、まずやってみる勢いが大事です。',m:'行動力'}};
+ lead:{t:'正論パンチひつじ',d:'ぐだぐだを一言で終わらせるタイプ。言うことはまっすぐ、でもみんなが動きやすくなるのはあなたのおかげ。',n:'リーダー',r:'みんなの意見をまとめて、指示を出す役。「じゃあこうしよう」が言えるあなたにぴったりです。',m:'まとめる力'},
+ sys:{t:'こだわり番長ひつじ',d:'気になったら最後まで触らないと気がすまないタイプ。だれも気づかない細かいところに、いちばん気づいています。',n:'システム',r:'みんなが使うしくみを整える役。あなたの「なんか使いにくい」が、チームを助けます。',m:'こだわり'},
+ acc:{t:'歩くスケジュール帳ひつじ',d:'群れが迷子にならないのは、あなたのおかげ。予定もお金も、頭の中にぜんぶ入っています。',n:'経理',r:'集まったお金と使ったお金を管理する役。あなたがいるだけで、計画が前に進みます。',m:'きっちり度'},
+ plan:{t:'クリエイターひつじ',d:'「これやったら面白くない？」が口ぐせ。あなたの一言から、だいたい何かが始まります。',n:'企画',r:'「何をやるか」を考える役。あなたの思いつきが、そのまま形になります。',m:'ひらめき'},
+ sns:{t:'拡散病ひつじ',d:'おもしろいものを見つけたら、だまっていられないタイプ。気づけばみんな、あなたの話を聞いています。',n:'SNS',r:'準備から現地の毎日までを発信する役。いつものスマホ時間が、そのまま武器になります。',m:'発信力'},
+ fund:{t:'人たらしひつじ',d:'初対面でも3分で友だち。あなたに頼まれると、なぜかみんな断れません。',n:'サポートファンド',r:'活動を応援してくれる人を増やす役。人と仲良くなる力が、いちばん効きます。',m:'人たらし度'},
+ mkt:{t:'フッ軽ひつじ',d:'考えるより先に体が動くタイプ。「行く？」と聞かれる前に、もう玄関にいます。',n:'マーケティング',r:'どんな人に、どうやって届けるかを考えて動く役。まずやってみるフットワークが活きます。',m:'フットワーク'}};
 const LAND={
- ph:{n:'フィリピン',d:'青い海に囲まれたパンダノン島が舞台。井戸づくりや、雨水を飲み水に変える挑戦をしてきました。'},
- np:{n:'ネパール',d:'山の国で、地震で壊れた柔道場の再建に取り組んできました。熱い仲間が好きなあなたに。'},
- kh:{n:'カンボジア',d:'2026年に活動が始まった新しい行き先。まっさらなところから一緒につくれます。'},
- lk:{n:'スリランカ',d:'紅茶とスパイスの島。2027年春に初めて渡航する、新しい行き先です。'},
- rw:{n:'ルワンダ',d:'「千の丘の国」と呼ばれる、アフリカの緑ゆたかな国。2027年夏の渡航国のひとつです。'},
- bd:{n:'バングラデシュ',d:'大きな川がいくつも流れる、水辺の国。2027年夏の渡航国のひとつです。'},
- id:{n:'インドネシア',d:'たくさんの島と火山がある国。2027年夏の渡航国のひとつです。'}};
-/* 選択肢: [文字, 役割の点, 国の点, メモ] */
+ ph:{n:'フィリピン',d:'水が足りない島で、井戸をつくったり、雨水を飲み水に変えたりしてきました。'},
+ np:{n:'ネパール',d:'柔道場を直したり、耳の聞こえない人が働くカフェのお店づくりを手伝ったりしてきました。'},
+ kh:{n:'カンボジア',d:'高床式の家がある村で、幼稚園や手洗い場をつくりました。2026年に始まった行き先です。'},
+ lk:{n:'スリランカ',d:'2027年春に初めて行く国。何をするかは、現地の人といま相談しているところです。'},
+ rw:{n:'ルワンダ',d:'2027年夏に初めて行く国。まだ何もないところから、いっしょに始められます。'},
+ bd:{n:'バングラデシュ',d:'2027年夏に初めて行く国。最初のメンバーになれます。'},
+ id:{n:'インドネシア',d:'2027年夏の渡航国のひとつ。何をするかは、説明会で聞いてみてください。'}};
+/* 選択肢: [文字, 役割の点, 国の点, メモ] 国は「ワクワク2点・得意1.5点・チケット1点」の合計で決まる */
 const Q=[
- ['予定のない休日、何してる？',[['とりあえず外に出る',{site:1}],['友だちに連絡する',{mkt:1}],['家で何かつくる・描く',{dsn:1}],['スマホ見てたら夜',{sns:1}]]],
- ['グループで気づいたらやってる役は？',[['言い出しっぺ',{plan:2}],['盛り上げ・撮影係',{sns:2}],['予約とか割り勘の計算',{acc:2}],['だまって手を動かす',{site:2}]]],
- ['文化祭でやるなら、どの係？',[['出し物を考える',{plan:2}],['ポスターや飾りをつくる',{dsn:2}],['宣伝の動画をとる',{sns:2}],['お客さんを呼びこむ',{mkt:2}]]],
+ ['予定のない休日、何してる？',[['とりあえず外に出る',{mkt:1}],['友だちに連絡する',{fund:1}],['家で何かに没頭する',{sys:1}],['スマホ見てたら夜',{sns:1}]]],
+ ['グループで気づいたらやってる役は？',[['言い出しっぺ',{plan:2}],['盛り上げ・撮影係',{sns:2}],['予約とか割り勘の計算',{acc:2}],['まとめ役・指示出し',{lead:2}]]],
+ ['文化祭でやるなら、どの係？',[['出し物を考える',{plan:2}],['宣伝の動画をとる',{sns:2}],['お客さんを呼びこむ',{mkt:2}],['音響や機械をさわる',{sys:2}],['全体を仕切る',{lead:2}],['お金を管理する',{acc:2}]]],
+ ['いちばんワクワクするのは？',[['水が出ない島で暮らしてみる',{},{ph:2}],['スポーツや手話で、言葉をこえて仲良くなる',{},{np:2}],['高床式の家に泊まる',{},{kh:2}],['子どもたちの学びを応援する',{},{lk:2}],['何もないところから1をつくる',{},{rw:2}],['宮殿に行ってみる',{},{bd:2}],['理想のホテルを考える',{},{id:2}]]],
  ['最近の毎日、どんな感じ？',[['学校や仕事でパンパン',{},{},'busy'],['ほどほど',{}],['わりと余裕ある',{}]]],
- ['旅先の写真、1枚選ぶなら？',[['透きとおる青い海',{},{ph:2}],['雲より高い山',{},{np:2}],['森にねむる遺跡',{},{kh:2}],['一面の紅茶畑',{},{lk:2}],['どこまでも続く丘',{},{rw:2}],['川にうかぶ小舟',{},{bd:2}],['煙をあげる火山',{},{id:2}]]],
- ['「明日から海外ね」って言われたら？',[['最高、すぐ荷造り',{site:.5}],['行きたいけど、ちょっと怖い',{},{},'fear'],['いや、急に言われても',{},{},'fear']]],
+ ['「明日から海外ね」って言われたら？',[['最高、すぐ荷造り',{mkt:1}],['行きたいけど、ちょっと怖い',{},{},'fear'],['いや、急に言われても',{},{},'fear']]],
+ ['グループがぐだぐだ。どうする？',[['「じゃあこうしよう」と仕切る',{lead:2}],['場をなごませる',{fund:2}],['だまって調べておく',{sys:1}],['先に一人で動きだす',{mkt:2}]]],
+ ['得意なのは、どれに近い？',[['手を動かす・工作',{},{ph:1.5}],['体を動かす',{},{np:1.5}],['どこでも寝られる',{},{kh:1.5}],['子どもと遊ぶ',{},{lk:1.5}],['ゼロから考える',{},{rw:1.5}],['歴史や美術にくわしい',{},{bd:1.5}],['おもてなし・部屋づくり',{},{id:1.5}],['まだわからない',{},{},'skill']]],
  ['家の人に話したら、なんて言われそう？',[['まず反対される',{},{},'parent'],['条件つきでOK',{},{},'parent'],['いってらっしゃい！',{}]]],
- ['友だちと旅行の計画。あなたは？',[['行きたい場所をどんどん出す',{plan:1.5}],['時間とお金を管理する',{acc:2}],['かわいいしおりをつくる',{dsn:1}],['着いてから決めればいい',{site:2}]]],
+ ['友だちと旅行の計画。あなたは？',[['行きたい場所をどんどん出す',{plan:2}],['時間とお金を管理する',{acc:2}],['「次ここ行くよ」と引っぱる',{lead:2}],['着いてから決めればいい',{mkt:1.5}]]],
  ['今月のお財布は？',[['カツカツ！',{},{},'money'],['まあふつう',{}],['意外とある',{}]]],
- ['「全部無料です」って言われたら？',[['ラッキー！',{site:.5}],['え、なんで無料？',{},{},'free'],['ちょっとあやしい',{},{},'free']]],
- ['「特技は？」って聞かれたら？',[['すぐ言える',{}],['なんとなくはある',{},{},'skill'],['まだわからない',{},{},'skill']]],
- ['はじめましての集まり、どうする？',[['すぐ混ざる',{mkt:1}],['まわりの様子を見る',{acc:.5,dsn:.5},{},'people'],['正直ちょっと帰りたい',{dsn:1},{},'people']]],
- ['LINEの返信、どのタイプ？',[['すぐ返す',{mkt:1}],['ちゃんと考えて返す',{acc:1}],['スタンプで済ませる',{sns:1}],['気づいたら3日たってる',{dsn:.5,plan:.5}]]],
- ['言われていちばんうれしいのは？',[['面白いこと考えるね',{plan:2}],['センスいいね',{dsn:2}],['頼りになるね',{acc:1.5,site:.5}],['話しやすいね',{mkt:2}]]],
- ['スマホの写真、いちばん多いのは？',[['友だちとの写真',{mkt:1}],['景色とかごはん',{sns:1}],['スクショとメモ',{acc:1}],['あんまり撮らない',{site:1}]]],
- ['新しいことを始める前、気になるのは？',[['考えずにやってみる',{site:1}],['どれくらい大変か',{},{},'load'],['具体的に何をするのか',{},{},'what'],['誰とやるか',{mkt:.5},{},'people']]],
- ['知らない街に着いた。最初にするのは？',[['おもしろい建物をさがす',{dsn:1}],['地元の人に話しかける',{mkt:1}],['とりあえず歩きまわる',{site:1}],['写真をとって投稿',{sns:1}]]],
+ ['「全部無料です」って言われたら？',[['ラッキー！',{mkt:.5}],['え、なんで無料？',{},{},'free'],['ちょっとあやしい',{},{},'free']]],
+ ['はじめましての集まり、どうする？',[['すぐ混ざる',{fund:2}],['まわりの様子を見る',{acc:.5,sys:.5},{},'people'],['正直ちょっと帰りたい',{sys:1},{},'people']]],
+ ['新しいアプリを入れたら？',[['設定をぜんぶさわる',{sys:2}],['とりあえず使ってみる',{mkt:1}],['すぐ友だちに教える',{sns:1.5}],['無料の範囲を確認する',{acc:1}]]],
+ ['もらえるなら、どのチケット？',[['無人島サバイバル',{},{ph:1}],['スポーツ体験',{},{np:1}],['星空キャンプ',{},{kh:1}],['子ども向けイベントのスタッフ',{},{lk:1}],['新しいお店の立ち上げ',{},{rw:1}],['宮殿・美術館めぐり',{},{bd:1}],['ホテル泊まり放題',{},{id:1}]]],
+ ['言われていちばんうれしいのは？',[['面白いこと考えるね',{plan:2}],['くわしいね',{sys:2}],['頼りになるね',{lead:1.5,acc:.5}],['話しやすいね',{fund:2}]]],
+ ['LINEの返信、どのタイプ？',[['すぐ返す',{fund:1}],['ちゃんと考えて返す',{acc:1.5}],['スタンプで済ませる',{sns:1.5}],['気づいたら3日たってる',{plan:1}]]],
+ ['スマホの写真、いちばん多いのは？',[['友だちとの写真',{fund:1.5}],['景色とかごはん',{sns:1.5}],['スクショとメモ',{acc:1.5}],['思いつきで撮った変な写真',{plan:1.5}]]],
+ ['新しいことを始める前、気になるのは？',[['考えずにやってみる',{mkt:1}],['どれくらい大変か',{},{},'load'],['具体的に何をするのか',{},{},'what'],['誰とやるか',{fund:.5},{},'people']]],
  ['最後に。いまの学校は？',[['大学・院・高専・専門（土木・建設・建築系）',{},{},'ok'],['大学・院・高専・専門（ほかの理系）',{},{},'other'],['大学・院・高専・専門（文系・そのほか）',{},{},'other'],['高校生',{},{},'hs'],['学生じゃない',{},{},'none']]]];
+/* 「でも…」への答え: [見出し, 短い答え, 先輩の話, リンクの文字, リンク先] */
+const M=n=>`https://dobopro.jp/member-${n}.html`,READ='この先輩の話を読む';
 const ANS={
- busy:['忙しくて時間があるか不安','現地に行くのは1週間。準備は約半年で、会議は週2回ほど、すべてオンラインです。テスト期間などの相談は、説明会で聞いてみて。'],
- fear:['海外が初めてで怖い','語学力も海外経験もいりません。学生約20人に大人が4人以上、日本の空港から同行します。全員が保険に入り、保険料は主催会社が負担します。'],
- parent:['家の人に反対されそう','参加には、年齢に関係なく保護者の署名が必要です。公式サイトに「ご家族の方へ」というページがあるので、いっしょに見ながら相談してみて。'],
- free:['なんで無料なの？','建設業界に入る若い人を増やすために、主催会社が渡航費や宿泊費を負担しているからです。材料費は、学生が協賛やクラウドファンディングで集めています。'],
- load:['どれくらい大変？','準備は約半年。施工の会議が週1回、チームの会議も合わせて週2回ほどで、すべてオンラインです。現地にいるのは1週間です。'],
- what:['現地で何をするの？','井戸や道、建物などを、現地の人といっしょにつくります。危険な作業はなく、道具の使い方は大人が教えます。内容は国ごとに違います。'],
- money:['お金がない','渡航費・宿泊費・ビザ代は無料。パスポート代や個人の買い物などは自己負担です。'],
- skill:['自分に何ができるかわからない','いまの時点で特技がなくても大丈夫。企画、SNS、会計、設計と役割がいろいろあるので、やりながら探せます。'],
- people:['知らない人ばかりで不安','準備は約半年あるので、出発までに何度も話す機会があります。最初はオンラインの顔合わせからです。'],
- form:['応募の文章を考える時間がない','まずは説明会だけで大丈夫。オンラインなので、話を聞いてから考えられます。']};
+ busy:['忙しくて時間があるか不安','現地にいるのは1週間。準備の会議は週2回ほどで、全部オンラインです。','週3日の朝練とバイトがあった先輩は、授業のすき間や通学時間に進めていました。',READ,M('03')],
+ load:['どれくらい大変？','準備は約半年で、会議は週2回ほど。全部オンラインです。','高校3年生で、受験と両立して参加した先輩もいます。',READ,M('02')],
+ what:['現地で何をするの？','井戸や教室、手洗い場などを、現地の人といっしょにつくります。','カンボジアに行った先輩は、地元の子どもたちとレンガを運びました。',READ,M('07')],
+ fear:['海外が初めてで怖い','大人が4人以上、日本の空港からいっしょに行きます。','海外経験ゼロで英語も不安だった先輩は、もう2回も行っています。',READ,M('04')],
+ parent:['家の人に反対されそう','参加には保護者の署名が必要です。安全やお金のことがまとまったページを、いっしょに見てみて。','','ご家族の方へ',FAMILY],
+ free:['なんで無料なの？','建設業界に入る若い人を増やすために、主催会社が渡航費や宿泊費を出しているからです。','','お金のことをくわしく見る',FAMILY+'#okane'],
+ money:['お金がない','渡航費・宿泊費・ビザ代は無料。自分で払うのは、パスポート代や予防接種、個人の買い物などです。','','お金のことをくわしく見る',FAMILY+'#okane'],
+ skill:['自分に何ができるかわからない','専門知識はなくて大丈夫です。','知識ゼロで参加した高校生は、一つずつ聞きながら学校の井戸づくりをしました。',READ,M('05')],
+ people:['知らない人ばかりで不安','最初はみんな、はじめまして。','学校に話の合う人が少なかった先輩は、全国に仲間ができて、今も連絡を取り合っています。',READ,M('08')],
+ form:['応募の文章を考える時間がない','まずは説明会だけでOK。オンラインで1時間です。','','','']};
 /* ===== ここまで ===== */
 
 const $=i=>document.getElementById(i);
 const PROP={
- plan:'<path d="M100 2a20 20 0 0 1 11 37v7H89v-7A20 20 0 0 1 100 2z" fill="#ffe98a" stroke="#1f1a14" stroke-width="4"/><path d="M91 52h18" stroke="#1f1a14" stroke-width="5" stroke-linecap="round"/>',
- sns:'<g transform="rotate(10 162 100)"><rect x="142" y="68" width="38" height="66" rx="7" fill="#1f1a14"/><rect x="147" y="75" width="28" height="50" rx="2" fill="#6fd3f2"/><path d="M161 112l-9-10a6 6 0 0 1 9-7 6 6 0 0 1 9 7z" fill="#f0441f"/></g>',
- mkt:'<path d="M138 104l44-26v56l-44-16z" fill="#f0441f"/><path d="M182 74v64" stroke="#1f1a14" stroke-width="6" stroke-linecap="round"/><path d="M146 119l6 22h12l-6-18z" fill="#a62a0e"/>',
- dsn:'<path d="M66 50c0-24 72-28 74 0-22 9-52 9-74 0z" fill="#2563b8"/><path d="M103 30v-9" stroke="#2563b8" stroke-width="6" stroke-linecap="round"/><g transform="rotate(20 164 108)"><path d="M157 70h15v60l-7.500 15-7.500-15z" fill="#f0441f"/><path d="M157 130h15l-7.500 15z" fill="#fbe3bd"/></g>',
- acc:'<g fill="none" stroke="#ffd12e" stroke-width="4"><circle cx="87" cy="86" r="12"/><circle cx="113" cy="86" r="12"/></g><g transform="rotate(8 162 112)"><rect x="142" y="82" width="42" height="56" rx="6" fill="#2563b8"/><rect x="148" y="88" width="30" height="12" fill="#d9f2e0"/><path d="M151 110h4m6 0h4m6 0h4M151 120h4m6 0h4m6 0h4M151 130h4m6 0h4m6 0h4" stroke="#fff" stroke-width="5"/></g>',
- site:'<path d="M66 58a34 32 0 0 1 68 0z" fill="#ffd12e" stroke="#1f1a14" stroke-width="3"/><path d="M93 27h14v31H93z" fill="#fff0a8"/><path d="M58 59h84" stroke="#1f1a14" stroke-width="8" stroke-linecap="round"/>'};
+ plan:'<path d="M100 2a20 20 0 0 1 11 37v7H89v-7A20 20 0 0 1 100 2z" fill="#ffe98a" stroke="#1f1a14" stroke-width="4"/><path d="M91 52h18" stroke="#1f1a14" stroke-width="5" stroke-linecap="round"/><g transform="rotate(20 164 108)"><path d="M157 70h15v60l-7.500 15-7.500-15z" fill="#2563b8"/><path d="M157 130h15l-7.500 15z" fill="#fbe3bd"/></g>',
+ sns:'<g transform="rotate(10 162 100)"><rect x="142" y="68" width="38" height="66" rx="7" fill="#1f1a14"/><rect x="147" y="75" width="28" height="50" rx="2" fill="#fffdf6"/><path d="M161 112l-9-10a6 6 0 0 1 9-7 6 6 0 0 1 9 7z" fill="#f0441f"/></g>',
+ fund:'<path d="M162 142l-25-27a15 15 0 0 1 25-17 15 15 0 0 1 25 17z" fill="#f0441f" stroke="#fff" stroke-width="4"/><path d="M36 60l-11-12a7 7 0 0 1 11-8 7 7 0 0 1 11 8z" fill="#f0441f"/>',
+ sys:'<path d="M66 54c0-34 68-34 68 0z" fill="#1f1a14"/><path d="M58 56q42-14 84 0l-6 10q-36-10-72 0z" fill="#3a322a"/><circle cx="100" cy="42" r="6" fill="#ffd12e"/><g transform="rotate(-6 160 122)"><rect x="132" y="96" width="54" height="36" rx="4" fill="#1f1a14"/><rect x="137" y="101" width="44" height="26" fill="#93e0a6"/><path d="M142 109l6 5-6 5m12 1h12" stroke="#1f1a14" stroke-width="3" fill="none"/><path d="M126 133h66l-5 8h-56z" fill="#8b8378"/></g>',
+ acc:'<g fill="none" stroke="#1f1a14" stroke-width="4"><circle cx="87" cy="86" r="12"/><circle cx="113" cy="86" r="12"/></g><g transform="rotate(8 162 112)"><rect x="138" y="82" width="48" height="56" rx="5" fill="#fffdf6" stroke="#1f1a14" stroke-width="3"/><path d="M138 87a5 5 0 0 1 5-5h38a5 5 0 0 1 5 5v10h-48z" fill="#f0441f"/><path d="M150 76v12m24-12v12" stroke="#1f1a14" stroke-width="4" stroke-linecap="round"/><path d="M146 107h6m7 0h6m7 0h6M146 118h6m7 0h6m7 0h6M146 129h6m7 0h6" stroke="#1f1a14" stroke-width="5"/></g>',
+ mkt:'<path d="M68 57q32-15 64 0v10q-32-14-64 0z" fill="#fffdf6"/><path d="M68 62q32-15 64 0" stroke="#2563b8" stroke-width="4" fill="none"/><g fill="#2563b8"><path d="M64 166h22l16 9v7H64z"/><path d="M112 166h22l16 9v7h-38z"/></g><path d="M64 182h38M112 182h38" stroke="#fffdf6" stroke-width="4"/><path d="M4 108h20M0 124h18M6 140h16" stroke="#1f1a14" stroke-width="5" stroke-linecap="round"/>',
+ lead:'<path d="M72 42l-4-30 18 13 14-20 14 20 18-13-4 30z" fill="#ffd12e" stroke="#1f1a14" stroke-width="3" stroke-linejoin="round"/><path d="M142 98c0-16 12-22 26-20 16 2 24 14 22 28-2 12-10 18-20 18h-22c-10 0-16-18-6-26z" fill="#f0441f"/><path d="M146 122h26v14h-26z" fill="#fffdf6"/><path d="M146 100c8 0 14 4 14 12" stroke="#a62a0e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M194 74l8-10M198 90l12-2M190 62l2-10" stroke="#1f1a14" stroke-width="4" stroke-linecap="round"/>'};
 /* 毛の色 [明るい色, 影の色] */
-const WOOL={plan:['#ff9f3f','#df7a1c'],sns:['#62cdf2','#36a5d0'],mkt:['#ff9fc6','#e3749f'],dsn:['#b7a0f5','#9078d8'],acc:['#93e0a6','#63bd7c'],site:['#f2604c','#c93f2d']};
+const WOOL={plan:['#ff9f3f','#df7a1c'],sns:['#62cdf2','#36a5d0'],fund:['#ff9fc6','#e3749f'],sys:['#b7a0f5','#9078d8'],acc:['#93e0a6','#63bd7c'],mkt:['#f2604c','#c93f2d'],lead:['#5b7cf0','#3b58c4']};
 const sheepG=p=>{const[w,d]=WOOL[p]||['#fffdf6','#e8dfc8'];return `<path d="M76 140v34M124 140v34" stroke="#2c2620" stroke-width="13" stroke-linecap="round"/><g fill="#fff" stroke="#fff" stroke-width="9"><circle cx="55" cy="118" r="29"/><circle cx="145" cy="118" r="29"/><circle cx="82" cy="133" r="27"/><circle cx="118" cy="133" r="27"/><circle cx="52" cy="104" r="28"/><circle cx="148" cy="104" r="28"/><circle cx="64" cy="76" r="27"/><circle cx="136" cy="76" r="27"/><circle cx="100" cy="66" r="31"/></g><g fill="${d}"><circle cx="55" cy="118" r="29"/><circle cx="145" cy="118" r="29"/><circle cx="82" cy="133" r="27"/><circle cx="118" cy="133" r="27"/></g><g fill="${w}"><circle cx="52" cy="104" r="28"/><circle cx="148" cy="104" r="28"/><circle cx="64" cy="76" r="27"/><circle cx="136" cy="76" r="27"/><circle cx="100" cy="66" r="31"/><circle cx="100" cy="116" r="38"/></g><path d="M72 80c-14-7-26-3-30 6 9 9 22 8 31 3zM128 80c14-7 26-3 30 6-9 9-22 8-31 3z" fill="#2c2620"/><path d="M71 78c0-18 58-18 58 0 0 26-10 46-29 46S71 104 71 78z" fill="#3a322a"/><g fill="${w}"><circle cx="82" cy="60" r="13"/><circle cx="100" cy="55" r="15"/><circle cx="118" cy="60" r="13"/></g><g fill="#fffdf6"><circle cx="87" cy="87" r="6"/><circle cx="113" cy="87" r="6"/></g><circle cx="88" cy="88" r="3"/><circle cx="112" cy="88" r="3"/><path d="M92 106q8 7 16 0" fill="none" stroke="#fffdf6" stroke-width="3.500" stroke-linecap="round"/><g fill="#ff9d87"><circle cx="78" cy="99" r="5"/><circle cx="122" cy="99" r="5"/></g>${PROP[p]||''}`};
-const sheep=p=>`<svg viewBox="0 0 200 184" aria-hidden="true">${sheepG(p)}</svg>`;
+const sheep=p=>`<svg viewBox="-6 0 212 186" aria-hidden="true">${sheepG(p)}</svg>`;
 const wide=s=>`<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}</svg>`;
 const BACK={
  ph:'<path d="M-900 130h2600v240H-900z" fill="#1ea7c6"/><path d="M-900 190q100-16 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0v180H-900z" fill="#157f9f"/><path d="M-900 370V310Q400 210 1700 310v60z" fill="#ffe9b0"/><path d="M585 285q22-90 4-170" stroke="#8a5a34" stroke-width="13" fill="none"/><path d="M589 118q-60-44-96 6 52-18 96-6 -36 12-50 58 38-36 50-58 40 14 52 60 4-46-52-60 46-22 92 10-26-56-92-10z" fill="#3f9b57"/>',
@@ -186,15 +203,15 @@ const BACK={
  rw:'<path d="M-900 370V190Q-500 90-150 190 60 90 260 185 430 80 620 180 860 80 1100 190 1400 90 1700 190v180z" fill="#a5d67a"/><path d="M-900 370V250Q-500 150-120 245 120 160 350 245 600 150 850 250 1200 150 1700 250v120z" fill="#6db65c"/><path d="M-900 370V310Q400 235 1700 310v60z" fill="#3f9b57"/><path d="M640 262v-70M190 262v-60" stroke="#8a5a34" stroke-width="8"/><ellipse cx="640" cy="178" rx="52" ry="20" fill="#2b7a42"/><ellipse cx="190" cy="190" rx="46" ry="18" fill="#2b7a42"/>',
  bd:'<path d="M-900 370V200Q400 150 1700 200v170z" fill="#6db65c"/><path d="M-900 220h2600v150H-900z" fill="#2fa9b8"/><path d="M-900 260h2600" stroke="#7fd3da" stroke-width="5" stroke-dasharray="60 90"/><path d="M545 225q95 40 200 0-24 48-100 48t-100-48z" fill="#8a4b2a"/><path d="M590 238q50-62 105 0z" fill="#ffe9b0"/><path d="M80 235q70 30 150 0-18 36-75 36t-75-36z" fill="#8a4b2a"/><path d="M-900 370V315Q400 260 1700 315v55z" fill="#3f9b57"/>',
  id:'<path d="M-900 250h2600v120H-900z" fill="#1ea7c6"/><path d="M130 300Q300 230 345 78h110Q500 230 670 300z" fill="#6b5a78"/><path d="M345 78h110l14 44-30-14-24 26-26-24-26 22-32-12z" fill="#f0441f"/><path d="M400 70c-34-14-22-42 4-38 4-26 46-22 44 2 26 2 24 34-2 36z" fill="#fff"/><path d="M-900 370V310Q400 235 1700 310v60z" fill="#3f9b57"/>'};
-$('flock').innerHTML=wide(`<path d="M-900 370V260Q400 150 1700 260v110z" fill="#3f9b57"/><g transform="translate(212 98) scale(.6)">${sheepG('mkt')}</g><g transform="translate(468 98) scale(.6)">${sheepG('acc')}</g><g transform="translate(110 118) scale(.85)">${sheepG('dsn')}</g><g transform="translate(520 118) scale(.85)">${sheepG('sns')}</g><g transform="translate(275 78) scale(1.250)">${sheepG('')}</g>`);
+$('flock').innerHTML=wide(`<path d="M-900 370V260Q400 150 1700 260v110z" fill="#3f9b57"/><g transform="translate(212 98) scale(.6)">${sheepG('fund')}</g><g transform="translate(468 98) scale(.6)">${sheepG('acc')}</g><g transform="translate(110 118) scale(.85)">${sheepG('sys')}</g><g transform="translate(520 118) scale(.85)">${sheepG('sns')}</g><g transform="translate(275 78) scale(1.250)">${sheepG('')}</g>`);
 
 let a=[],v='start',copyText='';
-document.querySelectorAll('[data-go]').forEach(e=>e.href=FORM);$('off').href=OFFICIAL;
+document.querySelectorAll('[data-go]').forEach(e=>e.href=FORM);$('off').href=OFFICIAL;$('vl').innerHTML=VIDEO.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#f0441f"/><path d="M19 14l17 10-17 10z" fill="#fff"/></svg><span>${t}</span></a>`).join('');
 const view=n=>{v=n;for(const i of['start','quiz','res'])$(i).hidden=i!==n;scrollTo(0,0)};
 const ask=(focus=true)=>{
  const i=a.length,[t,o]=Q[i];view('quiz');
  $('num').textContent=`${i+1} / ${Q.length}`;$('bar').firstChild.style.width=(i/Q.length*100)+'%';
- $('q').textContent=t;$('qs').innerHTML=sheep(Object.keys(ROLE)[i%6]);
+ $('q').textContent=t;$('qs').innerHTML=sheep(Object.keys(ROLE)[i%7]);
  $('opts').className=o.length>4?'many':'';$('opts').innerHTML=o.map((x,k)=>`<button data-k="${k}">${x[0]}</button>`).join('');
  if(focus)$('q').focus({preventScroll:true});
 };
@@ -212,13 +229,19 @@ const show=(focus=true)=>{
  $('bars').innerHTML=c.role.filter(k=>c.r[k]>0).slice(0,4).map(k=>`<div class="r"><span>${ROLE[k].m}</span><b style="width:${c.r[k]/max*100}%"></b></div>`).join('');
  $('cn').textContent=L.n;$('cd').textContent=L.d;$('rn').textContent=R.n;
  $('rd').textContent=R.r+(c.r[c.role[1]]>0?`「${S.n}」も向いています。`:'');
- const no=c.f.has('none');
- $('elig').hidden=!no;
- $('elig').textContent='参加できるのは、大学・大学院・専門・高専・高校の学生です。まわりに興味のありそうな学生がいたら、この診断を送ってあげてください。';
- document.querySelectorAll('[data-go]').forEach(e=>{e.textContent=no?'CeePsの公式サイトを見る':'説明会に申し込む';e.href=no?OFFICIAL:FORM});
- $('ap').hidden=$('go2').hidden=no;
- $('ans').innerHTML=[...['busy','load','what','fear','parent','free','money','skill','people'].filter(k=>c.f.has(k)&&!(k==='load'&&c.f.has('busy'))),...(no?[]:['form'])].map(k=>`<dt>${ANS[k][0]}</dt><dd>${ANS[k][1]}</dd>`).join('');
- $('but').hidden=!$('ans').innerHTML;
+ const no=c.f.has('none'),ph=c.land==='ph';
+ $('jh').innerHTML=no?'そんなあなたは<br>CeePsを応援！':'そんなあなたは<br>CeePsに応募！';
+ const mine=a.map((k,i)=>Q[i][1][k]).filter(o=>(o[2]||{})[c.land]).map(o=>`「${o[0]}」`);
+ $('why').textContent=mine.join('と')+'を選んだあなたに。';
+ $('elig').hidden=!no;$('later').hidden=no;
+ $('elig').textContent='参加できるのは学生だけですが、応援はだれでもできます。'+(CROWD?'集まったお金は、現地でつくるものの材料費などに使います。':'クラウドファンディングのページは準備中です。')+'まわりに学生がいたら、この診断を送ってあげてください。';
+ const T=no?(CROWD?['クラウドファンディングで応援する',CROWD]:['ご家族の方向けページを見る',FAMILY]):['説明会に申し込む',FORM];
+ document.querySelectorAll('[data-go]').forEach(e=>{e.textContent=T[0];e.href=T[1]});
+ $('ap').textContent=no?'学生のまわりの方へ':'応募はこちらから！';
+ $('vh').textContent=ph?'おすすめのフィリピン、実際はこんな感じ':'実際の活動、動画で見られます';
+ $('vp').textContent='フィリピンに行った学生たちを追ったドキュメンタリーです。';
+ $('ans').innerHTML=[...['what','busy','load','fear','parent','free','money','skill','people'].filter(k=>c.f.has(k)&&!(k==='load'&&c.f.has('busy'))),...(no?[]:['form'])].map(k=>{const[t,d,p,l,u]=ANS[k];return`<dt>${t}</dt><dd>${d}${p?`<b>${p}</b>`:''}${u?`<a href="${u}" target="_blank" rel="noopener">${l}</a>`:''}</dd>`}).join('');
+ $('but').hidden=no||!$('ans').innerHTML;
  copyText=`ひつじ性格診断の結果は「${R.t}」！\nおすすめの国は${L.n}、向いてる役割は${R.n}でした。\n海外でものづくりをする学生プロジェクトCeePsの診断、やってみて\n${SITE}`;
  $('copy').textContent='結果をコピーして友だちに送る';
  if(focus)$('ty').focus({preventScroll:true});
