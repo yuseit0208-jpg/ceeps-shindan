@@ -7,7 +7,6 @@
 <meta property="og:title" content="あなたはどのひつじ？ ひつじ性格診断">
 <meta property="og:description" content="直感でポチポチ、20問。約2分でわかる性格診断。学生プロジェクトCeePs">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://yuseit0208-jpg.github.io/ceeps-shindan/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:light;--sun:#ffd12e;--ink:#1f1a14;--hot:#f0441f;--wool:#fffdf6;--grass:#3f9b57}
@@ -123,7 +122,7 @@ svg{display:block;width:100%;height:auto}
 /* ===== ここを書きかえれば内容を変えられます ===== */
 const FORM='https://dobo-pro.studio.site/constructionabroad#entry'; // 説明会の申し込みフォーム（ボタンから直接開く）
 const OFFICIAL='https://dobopro.jp/'; // 公式サイト（いちばん下のリンク）
-const SITE='https://yuseit0208-jpg.github.io/ceeps-shindan/'; // この診断のURL(コピー文に入ります)
+const SITE=/^http/.test(location.protocol)&&!window.claude?location.origin+location.pathname:'https://yuseit0208-jpg.github.io/ceeps-shindan/'; // この診断のURL。置いた場所のURLが自動で入る（書きかえ不要）
 const CROWD='https://readyfor.jp/projects/ceeps-monthly'; // クラファンのURL。入れると、学生じゃない人のボタンがクラファンになる
 const FAMILY='https://dobopro.jp/family.html'; // ご家族の方へ
 const VIDEO=[['前編「海に囲まれながら、飲み水に困る島」','https://www.youtube.com/watch?v=Wy73UZnYnVU'],['後編「生まれた場所で、人生が決まる」','https://www.youtube.com/watch?v=wmwmZG06uxo']];
